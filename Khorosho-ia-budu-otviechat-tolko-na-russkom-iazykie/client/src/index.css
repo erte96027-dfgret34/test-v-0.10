@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(220, 10%, 4%);
+  --foreground: hsl(180, 100%, 50%);
+  --card: hsl(220, 13%, 7%);
+  --card-foreground: hsl(180, 100%, 50%);
+  --popover: hsl(220, 10%, 4%);
+  --popover-foreground: hsl(180, 100%, 50%);
+  --primary: hsl(180, 100%, 50%);
+  --primary-foreground: hsl(220, 10%, 4%);
+  --secondary: hsl(220, 13%, 7%);
+  --secondary-foreground: hsl(180, 100%, 50%);
+  --muted: hsl(220, 5%, 20%);
+  --muted-foreground: hsl(180, 50%, 70%);
+  --accent: hsl(24, 100%, 50%);
+  --accent-foreground: hsl(220, 10%, 4%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --border: hsl(180, 100%, 50%);
+  --input: hsl(220, 13%, 7%);
+  --ring: hsl(180, 100%, 50%);
+  --chart-1: hsl(180, 100%, 50%);
+  --chart-2: hsl(140, 100%, 55%);
+  --chart-3: hsl(24, 100%, 50%);
+  --chart-4: hsl(280, 100%, 60%);
+  --chart-5: hsl(0, 84%, 60%);
+  
+  /* Cyber colors */
+  --cyber-dark: hsl(220, 10%, 4%);
+  --cyber-darker: hsl(220, 13%, 7%);
+  --cyber-panel: hsl(220, 13%, 9%);
+  --neon-cyan: hsl(180, 100%, 50%);
+  --neon-blue: hsl(200, 100%, 50%);
+  --neon-orange: hsl(24, 100%, 50%);
+  --neon-green: hsl(140, 100%, 55%);
+  --neon-red: hsl(0, 84%, 60%);
+  --cyber-gray: hsl(0, 0%, 20%);
+  --cyber-light: hsl(0, 0%, 33%);
+  
+  --font-sans: 'JetBrains Mono', monospace;
+  --font-serif: 'JetBrains Mono', monospace;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: hsl(220, 10%, 4%);
+  --foreground: hsl(180, 100%, 50%);
+  --card: hsl(220, 13%, 7%);
+  --card-foreground: hsl(180, 100%, 50%);
+  --popover: hsl(220, 10%, 4%);
+  --popover-foreground: hsl(180, 100%, 50%);
+  --primary: hsl(180, 100%, 50%);
+  --primary-foreground: hsl(220, 10%, 4%);
+  --secondary: hsl(220, 13%, 7%);
+  --secondary-foreground: hsl(180, 100%, 50%);
+  --muted: hsl(220, 5%, 20%);
+  --muted-foreground: hsl(180, 50%, 70%);
+  --accent: hsl(24, 100%, 50%);
+  --accent-foreground: hsl(220, 10%, 4%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --border: hsl(180, 100%, 50%);
+  --input: hsl(220, 13%, 7%);
+  --ring: hsl(180, 100%, 50%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-mono antialiased bg-cyber-dark text-neon-cyan;
+    background: linear-gradient(135deg, hsl(220, 10%, 4%) 0%, hsl(220, 13%, 7%) 100%);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .holographic-panel {
+    @apply border border-neon-cyan rounded-lg backdrop-blur-sm;
+    background: rgba(20, 24, 31, 0.9);
+    box-shadow: 
+      0 0 20px rgba(0, 255, 255, 0.3), 
+      inset 0 0 20px rgba(0, 255, 255, 0.1);
+  }
+  
+  .neon-glow {
+    text-shadow: 0 0 10px currentColor;
+  }
+  
+  .profit-glow {
+    @apply text-neon-green;
+    text-shadow: 0 0 10px #00ff88;
+  }
+  
+  .loss-glow {
+    @apply text-neon-red;
+    text-shadow: 0 0 10px #ff3636;
+  }
+  
+  .neutral-glow {
+    @apply text-neon-cyan;
+    text-shadow: 0 0 10px #00ffff;
+  }
+
+  .purple-glow {
+    @apply text-purple-400;
+    text-shadow: 0 0 10px #a855f7;
+  }
+  
+  .status-online {
+    @apply bg-neon-green;
+    box-shadow: 0 0 10px #00ff88;
+  }
+  
+  .status-offline {
+    @apply bg-neon-red;
+    box-shadow: 0 0 10px #ff3636;
+  }
+  
+  .data-row {
+    @apply transition-all duration-300 hover:border-l-4 hover:border-l-neon-cyan;
+    &:hover {
+      background: rgba(0, 255, 255, 0.1);
+    }
+  }
+  
+  .cyber-button {
+    @apply border border-neon-cyan transition-all duration-300;
+    background: linear-gradient(to right, rgba(0, 255, 255, 0.1), rgba(255, 107, 0, 0.1));
+  }
+  
+  .cyber-button:hover {
+    background: linear-gradient(to right, rgba(0, 255, 255, 0.2), rgba(255, 107, 0, 0.2));
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+  }
+
+  .scrollbar-cyber::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  .scrollbar-cyber::-webkit-scrollbar-track {
+    background: rgba(51, 51, 51, 0.3);
+  }
+  
+  .scrollbar-cyber::-webkit-scrollbar-thumb {
+    @apply bg-neon-cyan rounded;
+    box-shadow: 0 0 10px #00ffff;
+  }
+}
+
+@layer utilities {
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite alternate;
+  }
+  
+  .animate-border-scan {
+    animation: border-scan 3s linear infinite;
+  }
+  
+  .animate-data-flow {
+    animation: data-flow 1s ease-in-out infinite;
+  }
+
+  .animate-price-increase {
+    animation: price-increase 0.6s ease-out;
+  }
+
+  .animate-price-decrease {
+    animation: price-decrease 0.6s ease-out;
+  }
+}
+
+@keyframes pulse-glow {
+  0% { 
+    box-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff, 0 0 15px #00ffff;
+  }
+  100% { 
+    box-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #00ffff;
+  }
+}
+
+@keyframes border-scan {
+  0% { border-color: #00ffff; }
+  50% { border-color: #ff6b00; }
+  100% { border-color: #00ffff; }
+}
+
+@keyframes data-flow {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+@keyframes price-increase {
+  0% { 
+    color: #00ff88;
+    text-shadow: 0 0 10px #00ff88;
+    transform: scale(1);
+  }
+  50% { 
+    color: #00ff88;
+    text-shadow: 0 0 20px #00ff88;
+    transform: scale(1.05);
+  }
+  100% { 
+    text-shadow: 0 0 10px currentColor;
+    transform: scale(1);
+  }
+}
+
+@keyframes price-decrease {
+  0% { 
+    color: #ff3636;
+    text-shadow: 0 0 10px #ff3636;
+    transform: scale(1);
+  }
+  50% { 
+    color: #ff3636;
+    text-shadow: 0 0 20px #ff3636;
+    transform: scale(1.05);
+  }
+  100% { 
+    text-shadow: 0 0 10px currentColor;
+    transform: scale(1);
+  }
+}
+
+/* Кнопка для графика */
+.cyber-button-secondary {
+  @apply px-2 py-2 bg-gradient-to-r from-orange-500 to-amber-400 text-black font-bold rounded-lg;
+  @apply hover:from-orange-400 hover:to-amber-300 transition-all duration-200;
+  @apply focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-opacity-50;
+  box-shadow: 0 0 15px rgba(255, 107, 0, 0.4);
+}
